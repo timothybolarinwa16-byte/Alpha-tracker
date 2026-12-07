@@ -33,14 +33,18 @@ const elements = {
   inspectTradesBtn: $("inspectTradesBtn"),
   analysisStatus: $("analysisStatus"),
 
-  buyTDA: $("buyTDA"),
+    buyTDA: $("buyTDA"),
   buyTDR: $("buyTDR"),
   buySC: $("buySC"),
+  buySpike2xCount: $("buySpike2xCount"),
+  buySpike3xCount: $("buySpike3xCount"),
   buySF: $("buySF"),
 
   sellTDA: $("sellTDA"),
   sellTDR: $("sellTDR"),
   sellSC: $("sellSC"),
+  sellSpike2xCount: $("sellSpike2xCount"),
+  sellSpike3xCount: $("sellSpike3xCount"),
   sellSF: $("sellSF"),
 
   buyPairedWins: $("buyPairedWins"),
@@ -356,9 +360,19 @@ function renderTemporalMetrics(
     formatNumber(latest, 2)
   );
 
-  setText(
+    setText(
     elements[`${prefix}SC`],
     formatNumber(target.spikeCount, 0)
+  );
+
+  setText(
+    elements[`${prefix}Spike2xCount`],
+    formatNumber(target.spike2xCount, 0)
+  );
+
+  setText(
+    elements[`${prefix}Spike3xCount`],
+    formatNumber(target.spike3xCount, 0)
   );
 
   setText(

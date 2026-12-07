@@ -71,12 +71,12 @@ function calculateTemporalMetrics(candles, volumeKey) {
     return {
       observations: [],
       tda: 0,
-      tdr: [],
+            tdr: [],
       spikeCount: 0,
+      spike2xCount: 0,
+      spike3xCount: 0,
       spikeFrequency: 0,
       elapsedSeconds: 0,
-      elapsedHours: 0,
-      totalVolume: 0
     };
   }
 
@@ -111,9 +111,23 @@ function calculateTemporalMetrics(candles, volumeKey) {
     };
   });
 
-  const spikeCount = tdr.reduce(
+    const spikeCount = tdr.reduce(
     (count, observation) =>
       count + (observation.tdr > 1 ? 1 : 0),
+    0
+  );
+
+  // Count observations with TDR >= 2
+  const spike2xCount = tdr.reduce(
+    (count, observation) =>
+      count + (observation.tdr >= 2 ? 1 : 0),
+    0
+  );
+
+  // Count observations with TDR >= 3
+  const spike3xCount = tdr.reduce(
+    (count, observation) =>
+      count + (observation.tdr >= 3 ? 1 : 0),
     0
   );
 
@@ -125,8 +139,10 @@ function calculateTemporalMetrics(candles, volumeKey) {
   return {
     observations,
     tda,
-    tdr,
+        tdr,
     spikeCount,
+    spike2xCount,
+    spike3xCount,
     spikeFrequency,
     elapsedSeconds,
     elapsedHours,
